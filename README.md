@@ -1,4 +1,4 @@
-# Praveen Rathee — AI Portfolio
+# Praveen — AI Portfolio
 
 A portfolio of business analysis, forecasting, AI workflows and operational insight. Explore the original project worlds, follow each story, inspect its methods and limitations, and open the linked work.
 
@@ -18,9 +18,7 @@ A portfolio of business analysis, forecasting, AI workflows and operational insi
 - [Meta Case Analysis](https://ai-portfolio-kohl-beta.vercel.app/projects/meta-case) — The Meta case is an MBA strategy and organizational-behavior study based on public information. It examines how stakeholder interests, leadership, culture, control and decision processes interact with privacy and trust.
 - [Hershey Supply Chain](https://ai-portfolio-kohl-beta.vercel.app/projects/hershey) — The Hershey study asks what public information can tell us about a HERSHEY’S 1.55 oz / 43 g milk chocolate bar: its ingredients, supplier context, modeled production and distribution, benchmark costs and the evidence behind those statements.
 
-## Experience
 
-[Business Analyst — Global Infrastructure & Advisory Services](https://ai-portfolio-kohl-beta.vercel.app/experience): structured multi-city property, transaction, commission, payment, maintenance and demand information into an Excel/Tableau operating view used by finance, operations and leadership for commercial decisions and follow-up.
 
 ## Using the site
 
