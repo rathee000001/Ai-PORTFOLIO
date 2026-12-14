@@ -4,7 +4,7 @@ import projectData from './data/projects.json';
 import type {Project} from './types';
 import HomeGateway from './HomeGateway';
 import {CategoryWorld} from './Gateway';
-import {worldCategories,worldDestination} from './worldCategories';
+import {worldCategories} from './worldCategories';
 import ProjectStory from './ProjectStory';
 import {useWorldTravel} from './worldTravel';
 const projects=projectData as Project[];
