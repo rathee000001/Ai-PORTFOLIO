@@ -39,8 +39,8 @@ export function localMotion(region:ArtworkRegion,x:number,y:number,time:number,w
  return {dx:0,dy:0,gain:1+region.amount*(.5+.5*Math.sin(y*.06-t))*weight};
 }
 export const welcomeRegions:ArtworkRegion[]=[
- {id:'experience-river-above-bridge',polygon:[[632,427],[650,424],[671,427],[669,438],[638,439]],effect:'water',amount:1.15,speed:1.8,feather:2},
- {id:'experience-river-below-bridge',polygon:[[651,475],[670,478],[683,490],[680,511],[670,529],[666,518],[667,500]],effect:'water',amount:1.15,speed:1.8,feather:3},
+ {id:'welcome-existing-river-above-bridge',polygon:[[632,427],[650,424],[671,427],[669,438],[638,439]],effect:'water',amount:1.15,speed:1.8,feather:2},
+ {id:'welcome-existing-river-below-bridge',polygon:[[651,475],[670,478],[683,490],[680,511],[670,529],[666,518],[667,500]],effect:'water',amount:1.15,speed:1.8,feather:3},
  {id:'archive-existing-front-page',polygon:[[839,397],[864,395],[867,431],[845,435]],effect:'paper',amount:1.4,speed:.85,feather:3},
  {id:'archive-existing-lower-beam',polygon:[[817,488],[854,488],[855,548],[817,548]],effect:'light',amount:.12,speed:1.4,feather:6},
  {id:'supply-existing-water',polygon:[[1491,423],[1515,425],[1534,445],[1523,452],[1503,440]],effect:'water',amount:.8,speed:1.5,feather:3},
@@ -182,62 +182,6 @@ export const artworkScenes={
   {id:'plugin-opening-original-blue-layer',polygon:[[1284,329],[1379,318],[1403,328],[1403,342],[1380,334],[1288,346]],effect:'network',amount:.22,speed:1.1,phase:1,feather:3},
   {id:'plugin-opening-original-output-base',polygon:[[1277,496],[1376,505],[1421,496],[1423,511],[1386,524],[1281,514]],effect:'network',amount:.22,speed:1.1,phase:2.5,feather:3}
  ] as ArtworkRegion[]},
- experienceCity:{source:'/worlds/gias-city.png',regions:[
-  {id:'city-upper-channel',polygon:[[772,212],[805,219],[815,242],[838,254],[858,276],[856,306],[878,326],[917,341],[934,353],[920,366],[880,363],[856,345],[837,324],[835,290],[820,276],[804,250],[785,237]],effect:'water',amount:1.25,speed:1.35,feather:7},
-  {id:'city-left-river',polygon:[[95,269],[178,263],[258,252],[334,245],[367,247],[373,271],[343,286],[320,306],[322,328],[309,348],[281,345],[248,322],[224,314],[187,308],[156,319],[119,303]],effect:'water',amount:1.45,speed:1.4,feather:8},
-  {id:'city-right-plaza-channel',polygon:[[1126,393],[1172,390],[1221,388],[1288,378],[1319,381],[1302,405],[1278,426],[1215,442],[1151,449],[1126,433]],effect:'water',amount:1.45,speed:1.4,feather:7},
-  {id:'city-below-right-bridge',polygon:[[1144,491],[1193,490],[1235,501],[1239,522],[1226,544],[1212,565],[1196,582],[1177,568],[1148,550],[1110,532],[1119,509]],effect:'water',amount:1.5,speed:1.4,feather:7},
-  {id:'city-central-river',polygon:[[809,638],[862,623],[976,624],[1040,647],[1019,682],[913,706],[846,682]],effect:'water',amount:1.8,speed:1.4,feather:8},
-  {id:'city-downstream-river',polygon:[[1167,762],[1231,759],[1308,790],[1324,823],[1433,827],[1513,846],[1520,913],[1376,913],[1267,861]],effect:'water',amount:1.8,speed:1.4,feather:10},
-  {id:'city-existing-west-bridge-lights',polygon:[[526,477],[612,473],[723,472],[723,486],[611,488],[531,490]],effect:'pipeline',amount:.18,baseGain:.96,speed:.85,feather:3,material:'emissive'},
-  {id:'city-existing-east-bridge-lights',polygon:[[1118,453],[1202,449],[1291,445],[1292,459],[1204,462],[1120,468]],effect:'pipeline',amount:.18,baseGain:.96,speed:.85,feather:3,material:'emissive'}
- ]},
- experienceRecords:{source:'/worlds/gias-scenes.png',frame:{columns:2,rows:2,index:0},regions:atlasRegions([
-  {id:'records-river',polygon:[[224,430],[308,400],[357,379],[394,385],[431,406],[502,438],[502,459],[268,461]],effect:'water',amount:1,speed:1.5,feather:5},
-  {id:'records-existing-sheet',polygon:[[109,65],[143,65],[156,102],[126,105]],effect:'paper',amount:1,speed:.7,feather:3},
-  {id:'records-existing-front-sheet',polygon:[[188,107],[220,119],[229,156],[196,145]],effect:'paper',amount:1.1,speed:.65,phase:.9,feather:3},
-  {id:'records-existing-middle-sheet',polygon:[[299,224],[320,223],[341,244],[316,250]],effect:'paper',amount:1,speed:.7,phase:1.5,feather:3},
-  {id:'records-existing-near-model-sheet',polygon:[[445,207],[463,214],[466,237],[447,229]],effect:'paper',amount:.9,speed:.65,phase:2.1,feather:2},
-  {id:'records-existing-input-paths',polygon:[[155,156],[285,191],[387,220],[530,260],[527,278],[379,241],[280,214],[156,177]],effect:'pipeline',amount:.3,speed:1.4,feather:4,material:'emissive'},
-  {id:'records-existing-lower-input-paths',polygon:[[199,256],[276,249],[357,235],[426,245],[520,269],[518,279],[423,256],[357,246],[278,260],[200,266]],effect:'pipeline',amount:.3,speed:1.4,feather:3,material:'emissive'},
-  {id:'records-model-glass-edges',polygon:[[580,206],[637,207],[638,261],[614,269],[580,259]],effect:'network',amount:.18,speed:1,phase:2,feather:4,material:'emissive'}
- ])},
- experienceStakeholders:{source:'/worlds/gias-scenes.png',frame:{columns:2,rows:2,index:1},regions:atlasRegions([
-  {id:'stakeholder-river',polygon:[[118,236],[180,225],[212,236],[191,260],[152,270],[117,261]],effect:'water',amount:1,speed:1.3,feather:4},
-  {id:'stakeholder-left-channel',polygon:[[21,269],[45,257],[71,257],[90,273],[118,279],[123,286],[94,301],[57,305],[23,315]],effect:'water',amount:.8,speed:1.35,feather:4},
-  {id:'stakeholder-upper-channel',polygon:[[393,215],[426,207],[454,219],[474,227],[477,240],[453,249],[423,245],[400,232]],effect:'water',amount:.75,speed:1.3,feather:4},
-  {id:'stakeholder-existing-decision-path',polygon:[[477,302],[510,319],[545,353],[600,313],[641,307],[646,320],[608,332],[570,371],[541,371],[501,335],[473,319]],effect:'pipeline',amount:.25,speed:1.1,feather:4,material:'emissive'},
-  {id:'stakeholder-existing-bridge-lights',polygon:[[237,259],[280,241],[328,220],[377,203],[394,203],[386,214],[331,231],[282,253],[242,269]],effect:'pipeline',amount:.22,speed:1,feather:3,material:'emissive'},
-  {id:'stakeholder-commercial-model',polygon:[[584,192],[602,193],[604,286],[616,300],[598,304],[585,287]],effect:'network',amount:.2,speed:.9,phase:1,feather:3,material:'emissive'},
-  {id:'stakeholder-property-grid',polygon:[[632,358],[682,346],[716,356],[704,386],[662,391],[631,379]],effect:'network',amount:.18,speed:.9,phase:2.4,feather:3,material:'emissive'}
- ])},
- experienceReporting:{source:'/worlds/gias-scenes.png',frame:{columns:2,rows:2,index:2},regions:atlasRegions([
-  {id:'reporting-existing-glass-bars',polygon:[[593,180],[618,180],[618,318],[598,320]],effect:'light',amount:.09,speed:.7,feather:4},
-  {id:'reporting-tall-glass-bar',polygon:[[735,116],[772,116],[772,276],[745,295],[731,293]],effect:'light',amount:.12,speed:.8,phase:1.5,feather:4},
-  {id:'reporting-middle-glass-bar',polygon:[[688,145],[724,145],[725,270],[704,301],[686,296]],effect:'light',amount:.12,speed:.8,phase:.8,feather:4},
-  {id:'reporting-window-river',polygon:[[228,177],[251,173],[278,185],[301,192],[296,205],[258,200],[235,191]],effect:'water',amount:.6,speed:1.4,feather:4},
-  {id:'reporting-window-central-water',polygon:[[328,184],[351,183],[375,193],[401,201],[409,211],[394,215],[369,207],[343,205],[327,195]],effect:'water',amount:.65,speed:1.35,feather:3},
-  {id:'reporting-table-connected-paths',polygon:[[308,367],[357,346],[395,331],[438,317],[483,314],[485,323],[439,326],[401,341],[363,356],[314,378]],effect:'pipeline',amount:.22,speed:1.1,feather:3,material:'emissive'},
-  {id:'reporting-table-output-path',polygon:[[492,419],[510,402],[547,381],[585,357],[617,341],[622,349],[590,367],[553,392],[517,411],[498,429]],effect:'pipeline',amount:.22,speed:1.1,feather:3,material:'emissive'}
- ])},
- experienceOutcome:{source:'/worlds/gias-scenes.png',frame:{columns:2,rows:2,index:3},regions:atlasRegions([
-  {id:'outcome-existing-river',polygon:[[388,300],[425,292],[460,302],[478,322],[451,341],[415,338],[388,321]],effect:'water',amount:.8,speed:1.3,feather:4},
-  {id:'outcome-upper-river',polygon:[[95,154],[129,145],[159,151],[173,168],[160,185],[125,186],[94,174]],effect:'water',amount:.7,speed:1.2,feather:4},
-  {id:'outcome-left-river-bend',polygon:[[200,191],[221,193],[250,203],[282,207],[301,224],[306,239],[286,246],[263,226],[231,218],[207,214]],effect:'water',amount:.7,speed:1.3,feather:4},
-  {id:'outcome-downstream-water',polygon:[[561,368],[594,369],[625,382],[668,390],[700,416],[684,433],[645,414],[609,404],[580,392]],effect:'water',amount:.8,speed:1.3,feather:4},
-  {id:'outcome-existing-left-bridge',polygon:[[228,251],[276,248],[321,246],[352,244],[352,252],[320,255],[275,257],[230,260]],effect:'pipeline',amount:.2,speed:1,feather:2,material:'emissive'},
-  {id:'outcome-existing-right-bridge',polygon:[[509,253],[552,249],[607,247],[609,254],[553,258],[512,261]],effect:'pipeline',amount:.2,speed:1,feather:2,material:'emissive'},
-  {id:'outcome-existing-foreground-record',polygon:[[173,398],[186,385],[224,392],[225,399],[208,407],[187,406]],effect:'paper',amount:.5,speed:.6,feather:3}
- ])},
- experienceFinale:{source:'/worlds/gias-finale.png',regions:[
-  {id:'finale-window-water',polygon:[[887,531],[928,519],[979,532],[1027,526],[1057,552],[1043,566],[975,568],[908,560]],effect:'water',amount:1.1,speed:1.2,feather:6},
-  {id:'finale-window-upper-river',polygon:[[867,294],[882,296],[898,311],[917,319],[919,343],[936,354],[952,365],[944,386],[922,386],[901,370],[884,346],[881,325]],effect:'water',amount:1.1,speed:1.3,feather:5},
-  {id:'finale-window-east-channel',polygon:[[1090,391],[1121,393],[1152,390],[1186,391],[1194,407],[1178,420],[1147,425],[1106,425],[1076,419]],effect:'water',amount:1.2,speed:1.3,feather:5},
-  {id:'finale-existing-glass-chart',polygon:[[1314,588],[1330,588],[1330,546],[1357,546],[1357,530],[1407,530],[1407,506],[1434,506],[1434,626],[1314,622]],effect:'light',amount:.12,speed:.8,feather:5},
-  {id:'finale-existing-chart-output',polygon:[[1466,516],[1486,511],[1487,636],[1464,636]],effect:'light',amount:.12,speed:.8,phase:1.2,feather:4},
-  {id:'finale-table-model-connections',polygon:[[940,679],[1002,663],[1074,650],[1155,644],[1215,653],[1209,665],[1148,657],[1081,664],[1008,677],[947,691]],effect:'pipeline',amount:.2,speed:1,feather:4,material:'emissive'},
-  {id:'finale-existing-hanging-leaves',polygon:[[1456,75],[1481,71],[1508,88],[1514,127],[1499,155],[1508,183],[1490,209],[1465,229],[1452,215],[1465,184],[1461,153],[1471,127],[1450,108]],effect:'foliage',amount:1.2,speed:1.1,feather:5,pivot:[1491,81],material:'foliage'}
- ]}
 } as const;
 export function originalMotionProfile(project:string,chapter:string):keyof typeof artworkScenes|undefined{
  if(project==='evidence-lane-plugin'&&chapter==='chapter-4')return 'pluginResults';
@@ -245,7 +189,5 @@ export function originalMotionProfile(project:string,chapter:string):keyof typeo
  if(project==='evidence-lane-plugin'&&chapter==='chapter-2')return 'pluginSources';
  if(project==='evidence-lane-plugin'&&chapter==='chapter-1')return 'pluginIntention';
  if(project==='evidence-lane-plugin'&&(chapter==='chapter-0'||chapter==='opening-evidence'))return 'pluginOpening';
- if(project!=='experience')return undefined;
- const profiles:Record<string,keyof typeof artworkScenes>={'workflow-commercial-review':'experienceRecords','workflow-service':'experienceReporting','chapter-0':'experienceCity','opening-evidence':'experienceCity','chapter-1':'experienceRecords','chapter-2':'experienceStakeholders','chapter-3':'experienceReporting','chapter-4':'experienceOutcome','skills-tools':'experienceFinale'};
- return profiles[chapter];
+ return undefined;
 }

@@ -6,7 +6,7 @@ import './semanticArtifact.css';
 type ObjectItem=NonNullable<Chapter['objects']>[number];
 export type ArtifactDefinition=ArtifactVisual;
 export const artifactDefinition=(key?:string)=>(definitions as Record<string,ArtifactDefinition>)[key||''];
-const worlds:Record<string,[string,number]>={experience:['a',0],'evidence-lane-plugin':['a',1],'evidence-lane-app':['a',2],'gold-nexus-alpha':['a',3],'gold-regression':['b',0],'gold-excel-tableau':['b',1],'chapters-for-change':['b',2],'book-fairies':['b',3],dataco:['c',0],'sec-analysis':['c',1],'meta-case':['c',2],hershey:['c',3]};
+const worlds:Record<string,[string,number]>={'evidence-lane-plugin':['a',1],'evidence-lane-app':['a',2],'gold-nexus-alpha':['a',3],'gold-regression':['b',0],'gold-excel-tableau':['b',1],'chapters-for-change':['b',2],'book-fairies':['b',3],dataco:['c',0],'sec-analysis':['c',1],'meta-case':['c',2],hershey:['c',3]};
 const f=[{h:1,low:4413.1298,mid:4553.7469,high:4667.6344},{h:5,low:4239.2555,mid:4502.6712,high:4803.0725},{h:10,low:4304.3651,mid:4557.7944,high:4861.8700},{h:20,low:4263.9960,mid:4468.2768,high:4715.8444},{h:30,low:4229.9844,mid:4487.9569,high:4816.4076}];
 const point=(h:number,y:number)=>`${12+(h-1)/29*128},${76-(y-4200)/700*66}`;
 export default function SemanticArtifact({object,project}:{object:ObjectItem;project:Project;index?:number}){const d=object.visualData||artifactDefinition(object.visual);if(!d)return null;const text=d.content.map(c=>Array.isArray(c)?c.join(' · '):c);const rows=d.content.filter(Array.isArray) as (string|number)[][];
